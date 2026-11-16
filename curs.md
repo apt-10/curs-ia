@@ -337,40 +337,55 @@ Com obrir-lo:
 
 **Què aprendràs:** desar el projecte al núvol i tenir historial de canvis.
 
-**Passos**
+**Pas 1. Instal·lar Git.**
+- **On:** Al navegador web i al PowerShell.
+- Ves a `git-scm.com`, descarrega i instal·la Git. Després, obre el PowerShell i comprova que funciona:
+```powershell
+git --version
+```
 
-1. Instal·la Git des de git-scm.com i comprova: `git --version`.
+**Pas 2. Configurar la teva identitat.**
+- **On:** Al PowerShell.
+- Escriu el teu nom i correu (només cal fer-ho un cop).
+```powershell
+git config --global user.name "El Teu Nom"
+git config --global user.email "elteu@email.com"
+```
 
-2. Configura la teva identitat (un cop):
-   ```bash
-   git config --global user.name "El Teu Nom"
-   git config --global user.email "elteu@email.com"
-   ```
+**Pas 3. Inicialitzar el projecte.**
+- **On:** Al PowerShell (dins la carpeta curs-ia).
+```powershell
+git init
+```
 
-3. Dins `curs-ia`, inicialitza: `git init`.
+**Pas 4. Crear el fitxer .gitignore.**
+- **On:** A VS Code.
+- Crea un fitxer nou que es digui exactament `.gitignore` i escriu-hi això per protegir les teves contrasenyes:
+```text
+.venv/
+.env
+__pycache__/
+```
 
-4. Crea un fitxer `.gitignore` amb:
-   ```
-   .venv/
-   .env
-   __pycache__/
-   ```
+**Pas 5. Guardar la primera "foto".**
+- **On:** Al PowerShell.
+```powershell
+git add .
+git commit -m "Primer commit: hola.py i notes"
+```
 
-5. Guarda la primera foto:
-   ```bash
-   git add .
-   git commit -m "Primer commit: hola.py i notes"
-   ```
+**Pas 6. Pujar-ho a GitHub.**
+- **On:** Al navegador web i al PowerShell.
+- Ves a GitHub.com, crea un "New repository" anomenat `curs-ia`. Copia les ordres que et dona la web i enganxa-les al PowerShell:
+```powershell
+git remote add origin https://github.com/elteuusuari/curs-ia.git
+git branch -M main
+git push -u origin main
+```
 
-6. Crea un compte a GitHub, fes New repository, posa-li `curs-ia`, copia les ordres que et donen i enganxa-les al terminal. Seran semblants a:
-   ```bash
-   git remote add origin https://github.com/elteuusuari/curs-ia.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-7. Refresca la pàgina de GitHub: hi has de veure els fitxers.
-
+**Pas 7. Comprovació final.**
+- **On:** Al navegador web.
+- Refresca la pàgina de GitHub: hi has de veure els teus fitxers. I recorda: si t'ho demana, fes servir un "Token" de GitHub en lloc de la contrasenya normal.
 **Errors típics**
 
 | Error | Solució |
