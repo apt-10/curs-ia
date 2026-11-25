@@ -45,6 +45,10 @@ class CursPDF(FPDF):
     def _reset_x(self): self.set_x(self.l_margin)
 
     def _safe_multi(self, h, text, fill=False, size=11, style="", color=(0, 0, 0)):
+        # AQUI ESTÀ L'ARREGLO: Si no hi ha pàgina, en crea una
+        if self.page_no() == 0:
+            self.add_page()
+            
         self.set_font("DejaVu", style, size)
         self.set_text_color(*color)
         self.set_x(self.l_margin + 0.01)
@@ -95,12 +99,16 @@ class CursPDF(FPDF):
         self._reset_x()
 
     def h2(self, text):
+        # AQUI ESTÀ L'ARREGLO
+        if self.page_no() == 0: self.add_page()
         if self.get_y() > 240: self.add_page()
         self.ln(3)
         self._safe_multi(8, text, size=16, style="B", color=(30, 30, 110))
         self.ln(2)
 
     def h3(self, text):
+        # AQUI ESTÀ L'ARREGLO
+        if self.page_no() == 0: self.add_page()
         if self.get_y() > 255: self.add_page()
         self._safe_multi(7, text, size=13, style="B", color=(60, 60, 130))
         self.ln(1)
@@ -110,10 +118,11 @@ class CursPDF(FPDF):
         self.ln(2)
 
     def code(self, text):
+        # AQUI ESTÀ L'ARREGLO
+        if self.page_no() == 0: self.add_page()
         self.set_fill_color(245, 245, 245)
         self.set_text_color(20, 20, 20)
         self.set_font("DejaVu", "", 9)
-        # Netejar backticks i salts de línia corruptes
         text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
         text = re.sub(r"\s*```$", "", text)
         lines = text.replace("\r", "").split("\n")
@@ -124,6 +133,9 @@ class CursPDF(FPDF):
 
     def table(self, rows):
         if not rows: return
+        # AQUI ESTÀ L'ARREGLO
+        if self.page_no() == 0: self.add_page()
+        
         rows = [r.strip() for r in rows if r.strip()]
         rows = [r for r in rows if not re.match(r"^\|?[\s\-:|]+\|?$", r)]
         if not rows: return
@@ -165,12 +177,16 @@ class CursPDF(FPDF):
         self.ln(2)
 
     def bullet(self, text, level=0):
+        # AQUI ESTÀ L'ARREGLO
+        if self.page_no() == 0: self.add_page()
         self.set_x(self.l_margin + 5 + level * 5)
         self.set_font("DejaVu", "", 11)
         self.set_text_color(0, 0, 0)
         self.multi_cell(0, 6, "• " + text)
 
     def numbered(self, num, text):
+        # AQUI ESTÀ L'ARREGLO
+        if self.page_no() == 0: self.add_page()
         self.set_x(self.l_margin + 5)
         self.set_font("DejaVu", "", 11)
         self.set_text_color(0, 0, 0)
